@@ -10,11 +10,12 @@ import type { MultiplyOptions } from './compare/multiply.ts';
 import { multiply } from './compare/multiply.ts';
 import type {
   HistogramOptions,
+  InkSumOptions,
   MeanOptions,
   MedianOptions,
   VarianceOptions,
 } from './compute/index.ts';
-import { histogram, mean, median, variance } from './compute/index.ts';
+import { histogram, inkSum, mean, median, variance } from './compute/index.ts';
 import { correctColor } from './correctColor/index.ts';
 import type {
   DrawCircleOnImageOptions,
@@ -784,6 +785,18 @@ export class Image {
    */
   public variance(options?: VarianceOptions): number[] {
     return variance(this, options);
+  }
+
+  /**
+   * Sum the ink of each sliding window of the image. The window slides one
+   * pixel right at a time and wraps to the next row, in row-major order.
+   * Single-channel images return one sum per cell, multi-channel images one
+   * sum per channel.
+   * @param options - Ink sum options.
+   * @returns Two-dimensional array of window sums.
+   */
+  public inkSum(options?: InkSumOptions): number[][] | number[][][] {
+    return inkSum(this, options);
   }
 
   // DRAW
